@@ -20,7 +20,7 @@ def init_db(DEFAULT_GOAL = 2000, DB_FILE = DB_FILE):
         CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT
         )
     ''')
-    sql = "INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)"
-    cursor.execute(sql, ("daily_calorie_goal", str(DEFAULT_GOAL)))
+    query = "INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)"
+    cursor.execute(query, ("daily_calorie_goal", str(DEFAULT_GOAL)))
     conn.commit()
     conn.close()
