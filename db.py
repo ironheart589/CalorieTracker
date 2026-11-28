@@ -31,3 +31,20 @@ def init_db(DEFAULT_GOAL = 2000, DB_FILE = DB_FILE):
     finally:
         if conn is not None:
             conn.close()
+
+def add_entry(food, calories, meal_type, date, note="", DB_FILE = DB_FILE):
+    conn = None
+    try:
+        conn = sql.connect(DB_FILE)
+        cur = conn.cursor()
+        query = "INSERT INTO entries (food, calories, meal_type, date, note) VALUES (?, ?, ?, ?, ?)"
+        if food == "":
+            raise Exception("Food cannot be empty")
+        cur.execute(query, (food, float(calories), meal_type, date, note))
+        cur.lastrowid()
+    except Exception as e:
+        print(f"Error occurred: {e}")
+    finally:
+        if conn is not None:
+            conn.close()
+
