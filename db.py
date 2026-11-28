@@ -7,7 +7,7 @@ def init_db(DEFAULT_GOAL = 2000, DB_FILE = DB_FILE):
         conn = sql.connect(DB_FILE)
         cursor = conn.cursor()
         cursor.execute('''
-            CREATE TABLE IF NOT EXISTS calories (
+            CREATE TABLE IF NOT EXISTS entries (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 food TEXT NOT NULL,
                 calories REAL NOT NULL,
