@@ -15,7 +15,6 @@ def init_db(DEFAULT_GOAL = 2000, DB_FILE = DB_FILE):
         )
     ''')
     conn.commit()
-    conn.close()
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT
         )
