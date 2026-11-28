@@ -2,6 +2,7 @@ import sqlite3 as sql
 
 DB_FILE = "calories.db"
 def init_db(DEFAULT_GOAL = 2000, DB_FILE = DB_FILE):
+    conn = None
     try:
         conn = sql.connect(DB_FILE)
         cursor = conn.cursor()
