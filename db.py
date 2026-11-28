@@ -22,7 +22,8 @@ def init_db(DEFAULT_GOAL = 2000, DB_FILE = DB_FILE):
             )
         ''')
         query = "INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)"
-        cursor.execute(query, ("daily_calorie_goal", str(DEFAULT_GOAL)))
+        GOAL_KEY = "daily_calorie_goal"
+        cursor.execute(query, (GOAL_KEY, str(DEFAULT_GOAL)))
         conn.commit()
     except sql.Error as e:
         print(f"Error raised: {e}")
